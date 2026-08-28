@@ -1,0 +1,85 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Distribution / packaging
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+.eggs/
+parts/
+sdist/
+var/
+wheels/
+*.whl
+share/python-wheels/
+
+# Virtual environments
+venv/
+env/
+ENV/
+.env
+.venv
+virtualenv/
+
+# IDE
+.vscode/
+.history/
+*.code-workspace
+*.code-search
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+*.sublime-*
+.project
+.pydevproject
+.settings/
+
+# Testing and coverage
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+*.bak
+*.backup
+*.cache
+
+# Project specific
+*.encrypted
+*.decrypted
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+.directory
+
+# Sensitive files
+*.key
+*.pem
+*.crt
+.secrets/
+config.local.py
+credentials.json
+
+# Jupyter notebooks
+.ipynb_checkpoints/
+
+# Archives
+*.zip
+*.tar
+*.gz
+*.rar
