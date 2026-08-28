@@ -4,18 +4,21 @@
 
 [![Python Version](https://img.shields.io/badge/python-3.7+-blue.svg)]()
 [![License](https://img.shields.io/badge/license-MIT-green.svg)]()
-[![Security](https://img.shields.io/badge/security-AES--256--GCM-red.svg)]()
+[![Security](https://img.shields.io/badge/security-AES--256--GCM--Argon2id-red.svg)]()
 
 > **LockByte** - Lock your data, byte by byte. A powerful command-line encryption tool that puts military-grade security in your hands.
 
 ##  Features
 
 -  **AES-256-GCM** - Military-grade authenticated encryption
+-  **Argon2id** - Modern, memory-hard key derivation
 -  **Text Encryption** - Encrypt messages and get hex output
 -  **File Encryption** - Protect any file (PDF, images, documents, videos)
+-  **Streaming** - Encrypt large files without loading them entirely into RAM
 -  **Interactive CLI** - Simple menu-driven interface
 -  **Password-Based** - Use memorable passwords, not complex keys
 -  **Tamper Detection** - Automatically detects corrupted or modified data
+-  **Backward Compatible** - Reads files created with LockByte v1.0.0
 
 ##  Installation
 
@@ -24,8 +27,7 @@
 git clone https://github.com/AmirhosseinAgrest/lockbyte.git
 cd lockbyte
 
-
-# Install dependency
+# Install dependencies
 pip install -r requirements.txt
 ```
 
@@ -35,6 +37,7 @@ pip install -r requirements.txt
 ```bash
 python main.py
 ```
+
 ##  Menu Options
 
 | Option | Action | Description |
@@ -63,6 +66,7 @@ Enter encryption password:
 File encrypted successfully!
 Output: confidential.pdf.encrypted
 ```
+
 ##  Decrypt Anywhere
 
 > **The encrypted file works on any computer - Windows, Linux, or macOS**  
@@ -70,13 +74,15 @@ Output: confidential.pdf.encrypted
 
 ##  Security Specifications
 
-| Component | Details | Why it matters |
-|-----------|---------|----------------|
-| **Algorithm** | AES-256-GCM | Military-grade authenticated encryption |
-| **Key Derivation** | PBKDF2-HMAC-SHA256 (100k iterations) | Slows down brute-force attacks |
-| **Salt** | 16 bytes (random) | Prevents rainbow table attacks |
-| **Nonce / IV** | 12 bytes (random) | Ensures unique encryption each time |
-| **Authentication Tag** | 16 bytes | Detects tampering/corruption |
+| Component | Details |
+|-----------|---------|
+| **Algorithm** | AES-256-GCM |
+| **Key Derivation** | Argon2id (memory-hard, resistant to GPU/ASIC attacks) |
+| **Salt** | 16 bytes (random) |
+| **Nonce / IV** | 12 bytes (random) |
+| **Authentication Tag** | 16 bytes |
+| **File Handling** | Streaming (no memory limits for large files) |
+
 ##  Perfect For
 
 | Use Case | Example |
@@ -92,7 +98,8 @@ Output: confidential.pdf.encrypted
 | Requirement | Version | Installation |
 |-------------|---------|--------------|
 | **Python** | 3.7 or higher | [python.org](https://python.org) |
-| **pycryptodome** | Latest | `pip install pycryptodome` |
+| **pycryptodome** | >=3.19 | `pip install pycryptodome` |
+| **argon2-cffi** | >=21.3.0 | `pip install argon2-cffi` |
 
 ## Important
 
