@@ -1,4 +1,7 @@
-from cli_menu import run
+"""LockByte command-line entry point."""
+
+from cli import main
+
 
 if __name__ == "__main__":
-    run()
+    raise SystemExit(main())

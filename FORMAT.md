@@ -1,12 +1,15 @@
-# LockByte v1.1.0 container format
+# LockByte v1.0 container format
 
-This document describes the binary format emitted by LockByte 1.1.0. It is
-independent of the encrypted file's name or extension. All multi-byte integer
-fields use unsigned big-endian (network) byte order.
+This document describes the binary format emitted by LockByte. The
+application version and the container version are independent.
+New encryption currently writes this v1.0 layout.
+
+The format is independent of the encrypted file's name or extension. All
+multi-byte integer fields use unsigned big-endian (network) byte order.
 
 ## Layout
 
-A v1.1.0 container is:
+A v1.0 container is:
 
 ```text
 fixed header (36 bytes)
@@ -21,7 +24,7 @@ The fixed header is packed as `>4sBBBBHBBBBIIIHQ`:
 | Offset | Size | Field | Current value/meaning |
 |---:|---:|---|---|
 | 0 | 4 | Magic | ASCII `LKB!` |
-| 4 | 1 | Format version | `1` for LockByte v1.1.0 |
+| 4 | 1 | Format version | `1` for LockByte v1.0 |
 | 5 | 1 | Encryption algorithm | `1` = AES-256-GCM |
 | 6 | 1 | KDF identifier | `1` = Argon2id |
 | 7 | 1 | Flags | `0`; reserved for a future version |
@@ -89,19 +92,20 @@ temporary file and delete it if verification fails.
 
 ## Legacy v1.0.0 detection
 
-LockByte v1.0.0 had no magic or version field. Its exact byte layout was:
+LockByte v1.0.0 (application version) had no magic or version field. Its exact
+byte layout was:
 
 ```text
 salt (16 bytes) || nonce (12 bytes) || tag (16 bytes) || ciphertext
 ```
 
 The legacy key is PBKDF2-HMAC-SHA256 with 100,000 iterations and a 32-byte
-output. A decrypt operation checks for the v1.1.0 magic `LKB!` first. A valid
-v1.1.0 container is never downgraded after authentication fails. If a value
-starts with the magic but fails structural v1.1.0 parsing, LockByte may try the
+output. A decrypt operation checks for the v1.0 magic `LKB!` first. A valid
+v1.0 container is never downgraded after authentication fails. If a value
+starts with the magic but fails structural v1.0 parsing, LockByte may try the
 legacy interpretation to account for the rare case where a v1.0.0 random salt
 starts with `LKB!`; the legacy result is accepted only after its own GCM tag
-verifies with the supplied password. Thus malformed v1.1.0 data cannot be
+verifies with the supplied password. Thus malformed v1.0 data cannot be
 accepted merely by triggering fallback. If the magic is absent, the input is
 validated as a legacy container and decrypted with the unchanged v1.0.0
 parameters. Because v1.0.0 has no marker, a legacy value and its originating

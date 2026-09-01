@@ -16,6 +16,7 @@
 -  **File Encryption** - Protect any file (PDF, images, documents, videos)
 -  **Streaming** - Encrypt large files without loading them entirely into RAM
 -  **Interactive CLI** - Simple menu-driven interface
+-  **Command Mode** - Scriptable commands for automation
 -  **Password-Based** - Use memorable passwords, not complex keys
 -  **Tamper Detection** - Automatically detects corrupted or modified data
 -  **Backward Compatible** - Reads files created with LockByte v1.0.0
@@ -32,10 +33,18 @@ pip install -r requirements.txt
 ```
 
 ##  Quick Start
-**Just run and follow the menu:**
 
+**Run interactively:**
 ```bash
 python main.py
+```
+
+**Or use command mode:**
+```bash
+python main.py encrypt text
+python main.py decrypt text
+python main.py encrypt file secret.pdf
+python main.py decrypt file secret.pdf.encrypted
 ```
 
 ##  Menu Options
@@ -44,9 +53,48 @@ python main.py
 |:------:|--------|-------------|
 | **1** |  Encrypt text | Enter any text → receive encrypted hex |
 | **2** |  Decrypt text | Enter encrypted hex → get original message |
-| **3** |  Encrypt file | Select any file → creates `.encrypted` copy |
-| **4** |  Decrypt file | Select `.encrypted` file → restores original |
+| **3** |  Encrypt file | Select any file → creates encrypted copy |
+| **4** |  Decrypt file | Select encrypted file → restores original |
 | **5** |  Exit | Close LockByte |
+
+##  Command Mode
+
+LockByte supports direct command-line usage for automation and scripting:
+
+```bash
+# Encrypt/decrypt text
+python main.py encrypt text
+python main.py decrypt text
+
+# Encrypt/decrypt files
+python main.py encrypt file document.pdf
+python main.py decrypt file document.pdf.encrypted
+
+# Specify custom output names
+python main.py encrypt file secret.pdf -o secret.lkb
+python main.py decrypt file secret.lkb -o secret.pdf
+
+# Overwrite existing files (use with caution)
+python main.py encrypt file secret.pdf -o secret.lkb --force
+
+# Quiet mode (suppress informational messages)
+python main.py --quiet encrypt file secret.pdf -o secret.lkb
+
+# Verbose mode (show detailed operation info)
+python main.py --verbose encrypt file secret.pdf
+
+# Get help
+python main.py --help
+python main.py encrypt --help
+python main.py decrypt file --help
+```
+
+### Text Encryption with Pipes
+
+```bash
+echo 'secret message' | python main.py encrypt text > encrypted.hex
+python main.py decrypt text < encrypted.hex
+```
 
 ##  Examples
 **Encrypt a Secret Message**
@@ -65,6 +113,14 @@ Enter file path to encrypt: confidential.pdf
 Enter encryption password: 
 File encrypted successfully!
 Output: confidential.pdf.encrypted
+```
+
+**Command-Line Example**
+```bash
+python main.py encrypt file confidential.pdf -o confidential.lkb
+Enter password: 
+Confirm password: 
+Encryption successful!
 ```
 
 ##  Decrypt Anywhere
@@ -92,8 +148,9 @@ Output: confidential.pdf.encrypted
 |  **Cloud Backup** | Encrypt before uploading to Google Drive, Dropbox |
 |  **Secure Messaging** | Send encrypted text via email, Discord, Telegram |
 |  **File Sharing** | Share sensitive files without fear |
+|  **Automation** | Script encryption in backup pipelines |
 
-## Requirements
+##  Requirements
 
 | Requirement | Version | Installation |
 |-------------|---------|--------------|
@@ -101,11 +158,12 @@ Output: confidential.pdf.encrypted
 | **pycryptodome** | >=3.19 | `pip install pycryptodome` |
 | **argon2-cffi** | >=21.3.0 | `pip install argon2-cffi` |
 
-## Important
+##  Important
 
 > **Security Reminders**
 > 
 > • Use **strong passwords** (at least 12 characters, mix of letters/numbers/symbols)  
+> • Passwords are **never accepted as command-line arguments** (only hidden prompts)  
 > • **Lost password = lost data forever** (no backdoor exists, no recovery)  
 > • This tool is for **legitimate security purposes only**
 
